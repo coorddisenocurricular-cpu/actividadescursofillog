@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+<title>Filosofía de la Lógica</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1A73E8;--blue-lt:#E8F0FE;--blue-dk:#1558B0;
+  --green:#34A853;--green-lt:#E6F4EA;--green-dk:#1B873A;
+  --red:#EA4335;--red-lt:#FCE8E6;
+  --yellow:#F9AB00;--yellow-lt:#FEF7E0;
+  --purple:#9334E9;--purple-lt:#F3E8FD;
+  --teal:#00897B;--teal-lt:#E0F2F1;
+  --orange:#E8710A;--orange-lt:#FEF3E2;
+  --text:#202124;--muted:#5F6368;--border:#DADCE0;
+  --white:#FFFFFF;--bg:#F1F3F4;--radius:12px;
+  --shadow:0 1px 3px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.08);
+  --shadow-md:0 4px 12px rgba(0,0,0,.12);
+}
+html{font-size:16px}
+body{font-family:'Roboto',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+
+/* TOPBAR */
+.topbar{height:56px;background:var(--blue);display:flex;align-items:center;padding:0 20px;gap:12px;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.tb-logo{font-size:22px;width:36px;height:36px;background:rgba(255,255,255,.15);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tb-name{font-family:'Google Sans',sans-serif;font-size:17px;font-weight:500;color:white}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#1558B0 0%,#1A73E8 60%,#0097A7 100%);color:white;padding:48px 24px 40px;text-align:center}
+.hero-icon{font-size:52px;margin-bottom:16px}
+.hero h1{font-family:'Google Sans',sans-serif;font-size:clamp(24px,5vw,38px);font-weight:500;margin-bottom:10px;line-height:1.2}
+.hero p{font-size:16px;opacity:.88;max-width:480px;margin:0 auto;line-height:1.6}
+
+/* MAIN */
+.main{flex:1;max-width:720px;width:100%;margin:0 auto;padding:32px 16px 60px}
+
+/* SECTION */
+.section-label{font-size:11px;font-weight:500;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;padding-left:4px}
+
+/* WEEK CARD */
+.week-card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden;display:flex;text-decoration:none;color:inherit;transition:box-shadow .15s,transform .1s;border:2px solid transparent}
+.week-card:hover.active{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.week-card.active{cursor:pointer}
+.week-card.soon{opacity:.55;cursor:default}
+.wc-accent{width:6px;flex-shrink:0}
+.wc-body{flex:1;padding:18px 20px;display:flex;align-items:center;gap:16px}
+.wc-icon{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.wc-info{flex:1;min-width:0}
+.wc-week{font-size:11px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.wc-title{font-family:'Google Sans',sans-serif;font-size:17px;font-weight:500;line-height:1.3}
+.wc-desc{font-size:13px;color:var(--muted);margin-top:3px}
+.wc-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+.wc-badge{font-size:11px;font-weight:500;padding:3px 10px;border-radius:100px;white-space:nowrap}
+.badge-ready{background:var(--blue-lt);color:var(--blue-dk)}
+.badge-soon{background:var(--bg);color:var(--muted);border:1px solid var(--border)}
+.badge-done{background:var(--green-lt);color:var(--green-dk)}
+.wc-arr{font-size:20px;color:var(--border)}
+.week-card.active .wc-arr{color:var(--blue)}
+
+/* INFO BOX */
+.info-box{background:var(--white);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-top:24px;display:flex;gap:14px;align-items:flex-start}
+.info-box .ico{font-size:22px;flex-shrink:0;margin-top:2px}
+.info-box p{font-size:14px;color:var(--muted);line-height:1.65}
+.info-box strong{color:var(--text);font-weight:500}
+
+/* PROGRESS SUMMARY */
+.prog-summary{background:var(--white);border-radius:var(--radius);padding:20px 24px;box-shadow:var(--shadow);margin-bottom:24px;display:none}
+.prog-summary.show{display:block}
+.prog-summary h3{font-family:'Google Sans',sans-serif;font-size:15px;font-weight:500;margin-bottom:14px}
+.prog-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.prog-row:last-child{margin-bottom:0}
+.prog-label{font-size:13px;color:var(--text);width:140px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog-track{flex:1;height:6px;background:var(--bg);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;border-radius:3px;background:var(--blue);transition:width .4s ease}
+.prog-pct{font-size:12px;font-weight:500;color:var(--blue);width:36px;text-align:right;flex-shrink:0}
+
+@media(max-width:480px){
+  .wc-body{gap:12px}
+  .wc-icon{width:40px;height:40px;font-size:20px}
+  .wc-right{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="tb-logo">🧠</div>
+  <span class="tb-name">Filosofía de la Lógica</span>
+</div>
+
+<div class="hero">
+  <div class="hero-icon">🧠</div>
+  <h1>Filosofía de la Lógica</h1>
+  <p>Ejercicios interactivos por semana. Completa cada app a tu ritmo — tu avance se guarda automáticamente.</p>
+</div>
+
+<div class="main">
+
+  <!-- RESUMEN DE PROGRESO -->
+  <div class="prog-summary" id="prog-summary">
+    <h3 id="prog-greeting">Tu progreso</h3>
+    <div id="prog-rows"></div>
+  </div>
+
+  <!-- SEMANAS DISPONIBLES -->
+  <p class="section-label">Semanas disponibles</p>
+
+  <a class="week-card active" href="semana1.html" id="card-s1">
+    <div class="wc-accent" style="background:var(--blue)"></div>
+    <div class="wc-body">
+      <div class="wc-icon" style="background:var(--blue-lt)">🔤</div>
+      <div class="wc-info">
+        <div class="wc-week">Semana 1</div>
+        <div class="wc-title">Traducción Lógica</div>
+        <div class="wc-desc">Traduce entre símbolos lógicos y español · 30 ejercicios · 6 niveles</div>
+      </div>
+      <div class="wc-right">
+        <span class="wc-badge badge-ready" id="badge-s1">Disponible</span>
+        <span class="wc-arr">›</span>
+      </div>
+    </div>
+  </a>
+
+  <a class="week-card active" href="semana2.html" id="card-s2">
+    <div class="wc-accent" style="background:var(--teal)"></div>
+    <div class="wc-body">
+      <div class="wc-icon" style="background:var(--teal-lt)">📊</div>
+      <div class="wc-info">
+        <div class="wc-week">Semana 2</div>
+        <div class="wc-title">Tablas de Verdad</div>
+        <div class="wc-desc">Construye y resuelve tablas de verdad · 30 ejercicios · 6 niveles</div>
+      </div>
+      <div class="wc-right">
+        <span class="wc-badge badge-ready" id="badge-s2">Disponible</span>
+        <span class="wc-arr">›</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- PRÓXIMAMENTE -->
+  <p class="section-label" style="margin-top:24px">Próximamente</p>
+
+  <div class="week-card soon">
+    <div class="wc-accent" style="background:var(--purple)"></div>
+    <div class="wc-body">
+      <div class="wc-icon" style="background:var(--purple-lt)">🔗</div>
+      <div class="wc-info">
+        <div class="wc-week">Semana 3</div>
+        <div class="wc-title">Equivalencias Lógicas</div>
+        <div class="wc-desc">Leyes de De Morgan, doble negación, conmutatividad…</div>
+      </div>
+      <div class="wc-right">
+        <span class="wc-badge badge-soon">Próximamente</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-card soon">
+    <div class="wc-accent" style="background:var(--orange)"></div>
+    <div class="wc-body">
+      <div class="wc-icon" style="background:var(--orange-lt)">🧩</div>
+      <div class="wc-info">
+        <div class="wc-week">Semana 4</div>
+        <div class="wc-title">Inferencias y Argumentos</div>
+        <div class="wc-desc">Modus Ponens, Modus Tollens, Silogismos…</div>
+      </div>
+      <div class="wc-right">
+        <span class="wc-badge badge-soon">Próximamente</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-card soon">
+    <div class="wc-accent" style="background:var(--red)"></div>
+    <div class="wc-body">
+      <div class="wc-icon" style="background:var(--red-lt)">⚡</div>
+      <div class="wc-info">
+        <div class="wc-week">Semana 5</div>
+        <div class="wc-title">Falacias</div>
+        <div class="wc-desc">Identifica y evita errores de razonamiento…</div>
+      </div>
+      <div class="wc-right">
+        <span class="wc-badge badge-soon">Próximamente</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-card soon">
+    <div class="wc-accent" style="background:var(--yellow)"></div>
+    <div class="wc-body">
+      <div class="wc-icon" style="background:var(--yellow-lt)">🏛</div>
+      <div class="wc-info">
+        <div class="wc-week">Semana 6</div>
+        <div class="wc-title">Lógica de Predicados</div>
+        <div class="wc-desc">Cuantificadores ∀ y ∃, predicados y variables…</div>
+      </div>
+      <div class="wc-right">
+        <span class="wc-badge badge-soon">Próximamente</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <span class="ico">💾</span>
+    <p><strong>Tu avance se guarda automáticamente</strong> en este navegador. Si entras desde el mismo dispositivo con el mismo nombre y número de control, retomas donde lo dejaste en cada semana.</p>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+// Leer progreso guardado de cada semana y mostrarlo
+const SEMANAS = [
+  {key:'logicalab_v1.0_', label:'Semana 1 · Traducción', total:30},
+  {key:'logicalab_s2_v1.0_', label:'Semana 2 · Tablas de Verdad', total:30},
+];
+
+function loadProgress() {
+  // Intentar leer el ID del usuario de cualquier save existente
+  let found = null;
+  for (let i=0; i<localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith('logicalab_')) {
+      try {
+        const d = JSON.parse(localStorage.getItem(k));
+        if (d && d.user && d.userId) { found = d; break; }
+      } catch {}
+    }
+  }
+  if (!found) return;
+
+  const summary = document.getElementById('prog-summary');
+  const rows    = document.getElementById('prog-rows');
+  document.getElementById('prog-greeting').textContent =
+    `Progreso de ${found.user.split(' ')[0]}`;
+  summary.classList.add('show');
+
+  SEMANAS.forEach(s => {
+    const save = localStorage.getItem(s.key + found.userId);
+    if (!save) return;
+    try {
+      const d = JSON.parse(save);
+      const ok = d.totalOk || 0;
+      const pct = Math.round((ok / s.total) * 100);
+      const row = document.createElement('div');
+      row.className = 'prog-row';
+      row.innerHTML = `
+        <span class="prog-label">${s.label}</span>
+        <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+        <span class="prog-pct">${pct}%</span>`;
+      rows.appendChild(row);
+    } catch {}
+  });
+
+  if (!rows.children.length) summary.classList.remove('show');
+}
+
+loadProgress();
+</script>
+</body>
+</html>
